@@ -416,43 +416,45 @@ The purpose of these tests is to prevent drift between application code and gove
 
 ---
 
-# 6. Governance Validation
+## 6. Governance Validation
 
-Governance standards should be validated through automated database testing and CI/CD pipelines.
+Governance standards shall be treated as executable architectural rules rather than passive documentation. Wherever practical, compliance with governance requirements shall be validated through automated testing, metadata analysis, schema inspection, configuration review, and deployment verification.
 
-Examples include:
+Validation activities may include, but are not limited to:
 
-```text
-ADR013_Dbo_GovernanceValidation.sql
-ADR013_AuditValidation.sql
-ADR013_DimensionValidation.sql
-ADR013_FactValidation.sql
-ADR013_DatamartValidation.sql
-ADR013_ReferenceDataValidation.sql
-```
+- Database schema validation
+- Reference data validation
+- Entity Framework model validation
+- Security and RBAC validation
+- Configuration compliance validation
+- Deployment artifact validation
+- Architectural standards enforcement
+- Naming convention enforcement
+- Documentation completeness verification
 
-Additional validation should include:
+Governance validation shall compare expected architectural state against actual deployed state and identify deviations, inconsistencies, and configuration drift.
 
-```text
-ADR013_DataTypeValidation.sql
-ADR013_UnknownMemberValidation.sql
-ADR013_CrossSchemaAlignmentValidation.sql
-```
+Detected deviations shall be classified into governance categories, including:
 
-Examples of governance validation:
+- Schema Drift
+- Security Drift
+- Environment Drift
+- Reference Data Drift
+- Configuration Drift
+- Deployment Drift
 
-- Required governance columns exist
-- Governance data types are correct
-- Reference data is present
-- Unknown dimension members exist
-- Datamart views exclude deleted records
-- Warehouse dimensions satisfy SCD requirements
-- Cross-schema data types align
+Governance validation results should be retained historically to support:
 
-Validation scripts should return violations and fail automated builds when governance standards are not satisfied.
+- Trend analysis
+- Audit readiness
+- Deployment verification
+- Release planning
+- Root-cause analysis
+- Continuous improvement initiatives
 
-Governance standards should be treated as executable architectural rules.
+Validation outcomes shall be recorded in a manner that supports reporting, dashboarding, and executive visibility. Governance metrics may be surfaced through operational reports, Power BI dashboards, automated notifications, or scheduled summaries distributed to Development, Quality Assurance, Business Analysis, Project Management, and Operations stakeholders.
 
+The objective of governance validation is not solely to determine pass or fail status. The primary objective is to detect, classify, track, and communicate governance deltas that may impact system quality, security, compliance, deployment readiness, or operational stability.
 ---
 
 # 7. Data Warehouse and ETL Considerations
