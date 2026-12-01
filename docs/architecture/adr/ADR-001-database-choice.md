@@ -1,200 +1,352 @@
-# ADR‑001: Database Choice — Azure MySQL
-**Status**: Accepted
-**Date**: 2026‑05‑29
-**Owner**: Architecture & Systems Design
+# ADR-001: Data Platform Strategy - SQL Server 2025
+
+**Status:** Accepted
+**Date:** 2026-12-01
+**Version:** 2.0
+**Owner:** Architecture & Systems Design
+
+---
 
 ## 1. Context
-The NeuByte Fitness App Platform requires a cloud‑ready, secure, and scalable relational database to support:  
 
-- User authentication and MFA workflows
-- Workout logging and program tracking
-- Notification preferences
-- Transactional OLTP workloads
-- Analytical reporting via Power BI Embedded
-- ETL pipelines from OLTP → DW (star schema)
-- The database must integrate cleanly with:
-- Python backend (fitness‑api)
-- C# frontend (fitness‑web)
-- Azure‑based analytics (Power BI Service / Fabric)
-- Azure identity and networking
+The NeuByte platform requires a relational data platform capable of supporting both current application requirements and future enterprise-style analytics workloads.
 
-Multiple hosting models were evaluated, including shared hosting, VM‑hosted MySQL, on‑prem SQL Server/MySQL, and cloud‑managed databases across Azure, AWS, and GCP.
+The platform is being developed within a self-managed virtual machine environment hosted on personal infrastructure. The architecture must support progressive expansion from application development into broader Software Development Life Cycle (SDLC), testing, reporting, and data analytics capabilities.
+
+The selected platform must support:
+
+- Application transactional processing (OLTP)
+- Authentication and authorization data
+- Audit logging and operational monitoring
+- Test Harness execution tracking
+- Exception and error analytics
+- Reporting and dashboard workloads
+- Dimensional modeling and star schema design
+- ETL and data movement processes
+- Semantic and tabular models
+- Power BI reporting and analytics
+
+The solution must also provide a realistic enterprise platform for professional development in:
+
+- Database Administration
+- Data Warehousing
+- T-SQL Development
+- Data Modeling
+- ETL Design
+- Business Intelligence
+- Power BI Development
+- Systems Architecture
+
+Multiple database technologies and hosting models were evaluated, including SQL Server, MySQL, PostgreSQL, SQLite, Azure SQL Database, and cloud-managed database services.
+
+---
 
 ## 2. Decision
-NeuByte will use Azure Database for MySQL – Flexible Server as the primary relational database for both OLTP and DW workloads.  
 
-Schemas:  
+NeuByte will standardize on **Microsoft SQL Server 2025** as the primary data platform.
 
-- **dbo** — OLTP transactional schema
-- **star** — analytical schema consumed by Power BI
+SQL Server 2025 will be hosted within a virtualized self-managed environment running on local infrastructure.
 
-This database is the system of record for all application data.
+The platform will serve as the system of record for all application, audit, testing, reporting, and analytical workloads.
+
+The initial database architecture will include the following logical schemas:
+
+| Schema | Purpose |
+|----------|----------|
+| dbo | Application OLTP data |
+| audit | Audit logs and operational history |
+| test | Test Harness execution data |
+| stage | ETL staging and load processing |
+| star | Dimensional models and star schemas |
+| admin | Administrative and platform metadata |
+
+This platform establishes a single technology stack capable of supporting both operational and analytical workloads as the NeuByte ecosystem expands.
+
+---
 
 ## 3. Rationale
-Azure MySQL was selected based on three primary drivers:
 
-### 3.1 Alignment With Certification and Professional Goals (Reason A & E)
-The NeuByte platform is intentionally designed to reinforce:
+### 3.1 Unified Data Platform Strategy
 
-- Azure certification preparation
-- Azure architectural fluency
-- Cloud‑native design patterns
-- Professional branding as a cloud‑aware systems analyst
+A primary architectural objective is minimizing unnecessary technology fragmentation.
 
-Using Azure MySQL ensures the portfolio demonstrates:
+SQL Server enables support for:
 
-- Azure networking
-- Azure identity integration
-- Azure managed services
-- Azure analytics (Power BI Embedded)
-- Azure DevOps / CI/CD alignment
+- Application databases
+- Test execution tracking
+- Audit repositories
+- Reporting databases
+- Data warehouses
+- Power BI semantic models
 
-This strengthens both the architecture story and the candidate’s professional positioning.
+using a single technology platform.
 
-### 3.2 Required Integration With Power BI Embedded (Reason C)
-Power BI Embedded requires:
+This reduces operational complexity while providing a consistent development experience.
 
-- Azure Fabric datasets
-- Azure AD / Entra ID authentication
-- Azure‑hosted data sources
-- Azure‑based embed token generation
+---
 
-Using a non‑Azure database (GoDaddy, VM‑hosted MySQL, AWS RDS, etc.) would:
+### 3.2 Alignment with Long-Term Analytics Architecture
 
-- Break dataset refresh pipelines
-- Complicate authentication
-- Increase latency
-- Add custom networking and security layers
-- Reduce reliability of embedded analytics
+The planned reporting architecture follows a traditional enterprise analytical model:
 
-Azure MySQL ensures seamless integration with the analytics architecture.
+```text
+Application
+      ↓
+SQL Server OLTP
+      ↓
+Audit & Test Data
+      ↓
+ETL Processing
+      ↓
+Star Schema
+      ↓
+Semantic Model
+      ↓
+Power BI Reporting
+```
 
-### 3.3 Cloud‑Managed Reliability and Reduced Operational Overhead
-Azure MySQL provides:
+SQL Server is well suited for every stage of this architecture.
 
-- Automated backups
-- High availability
-- Patch management
-- Scaling options
-- VNet integration
-- Monitoring and telemetry
--
-This eliminates the operational burden of:
+The platform provides mature capabilities for:
 
-- Managing a VM
-- Maintaining OS patches
-- Securing a self‑hosted database
-- Handling failover manually
+- Relational modeling
+- Dimensional modeling
+- Aggregate processing
+- Query optimization
+- Reporting workloads
+- Data integration
+
+This allows the architecture to evolve without requiring a future database migration.
+
+---
+
+### 3.3 Professional Development Objectives
+
+One of the goals of the NeuByte portfolio is demonstrating practical experience across multiple architectural disciplines.
+
+SQL Server provides opportunities to develop skills in:
+
+- Database Administration
+- Query Tuning
+- T-SQL Programming
+- Backup and Recovery
+- Security Design
+- Data Warehousing
+- Business Intelligence
+- Reporting Architecture
+
+These skills align directly with common enterprise environments and strengthen the overall professional portfolio.
+
+---
+
+### 3.4 Native Power BI Integration
+
+Power BI remains the primary reporting and visualization platform for NeuByte.
+
+SQL Server provides:
+
+- Mature connectivity
+- Native Microsoft ecosystem integration
+- Strong analytical performance
+- Familiar tooling
+- Simplified report development
+
+This reduces reporting complexity while supporting future dashboard and analytical requirements.
+
+---
+
+### 3.5 Infrastructure Control and Flexibility
+
+Operating in a self-managed VM environment provides:
+
+- Full administrative control
+- Local development independence
+- VM snapshot capabilities
+- Flexible experimentation
+- Reduced recurring cloud costs
+- Freedom to modify architecture without cloud-provider constraints
+
+This approach is appropriate for an evolving personal platform where experimentation and learning are important objectives.
+
+---
 
 ## 4. Alternatives Considered
-### 4.1 Shared Hosted MySQL (GoDaddy, Bluehost, HostGator)
-**Pros**:
 
-- Very low cost
-- Easy to provision
+### 4.1 Azure SQL Database
 
-**Cons**:
+**Pros**
 
-- No VNet integration
-- Weak security model
-- No private networking
-- No HA or scaling
-- Not suitable for Power BI Embedded
-- Not enterprise‑grade
+- Fully managed service
+- Automatic backups
+- High availability
+- Strong Azure integration
 
-**Reason Rejected:**  
-Fails security, scalability, and analytics integration requirements.
+**Cons**
 
-### 4.2 Dedicated VM Running MySQL
-**Pros**:
+- Ongoing subscription costs
+- Reduced infrastructure visibility
+- Less direct administration experience
 
-- Full control
-- Flexible configuration
+**Reason Rejected**
 
-**Cons**:
+Deferred until there is a business need for cloud-hosted production workloads.
 
-- Requires OS patching
-- Requires MySQL maintenance
-- Requires manual backups
-- No built‑in HA
-- Higher operational overhead
-- More complex networking
+---
 
-**Reason Rejected:**
-Adds unnecessary DevOps burden and breaks the cloud‑native architecture.
+### 4.2 Azure Database for MySQL
 
-### 4.3 On‑Prem SQL Server or MySQL
-**Pros**:
+**Pros**
 
-- Full control
-- Potentially lower long‑term cost
+- Managed service
+- Lower administrative overhead
 
-**Cons**:
+**Cons**
 
-- No cloud elasticity
-- No native integration with Power BI Embedded
-- Requires VPN or hybrid networking
-- High operational overhead
+- Separate technology stack
+- Reduced alignment with Microsoft analytics tooling
+- Additional migration effort if SQL Server is adopted later
 
-**Reason Rejected**:  
-Not compatible with the cloud‑native design or analytics requirements.
+**Reason Rejected**
 
-### 4.4 AWS RDS / GCP Cloud SQL
-**Pros**:
+SQL Server provides a more comprehensive long-term platform strategy.
 
-- Mature managed database services
-- Strong performance
+---
 
-**Cons**:
+### 4.3 PostgreSQL
 
-- Breaks Power BI Embedded integration
-- Requires cross‑cloud networking
-- Increases latency
-- Complicates identity and security
-- Misaligned with Azure certification goals
+**Pros**
 
-**Reason Rejected**:  
-Fails analytics integration and professional alignment requirements.
+- Mature open-source platform
+- Strong standards compliance
+- Rich feature set
 
-### 4.5 Azure SQL Database
-**Pros**:
+**Cons**
 
-- Deep Azure integration
-- Strong T‑SQL support
+- Separate skill ecosystem
+- Additional complexity within a Microsoft-centric architecture
 
-**Cons**:
+**Reason Rejected**
 
-- Higher cost
-- Overkill for current OLTP needs
-- Less aligned with MySQL‑based prototypes
+Did not provide sufficient advantages over SQL Server for the intended architecture.
 
-**Reason Rejected**:  
-Cost and complexity outweigh benefits for this platform.
+---
+
+### 4.4 MySQL
+
+**Pros**
+
+- Lightweight
+- Widely supported
+- Large community adoption
+
+**Cons**
+
+- Less alignment with planned Microsoft reporting architecture
+- Fewer opportunities for SQL Server-focused skill development
+
+**Reason Rejected**
+
+Does not align as strongly with the broader data platform strategy.
+
+---
+
+### 4.5 SQLite
+
+**Pros**
+
+- Extremely simple deployment
+- No server administration
+
+**Cons**
+
+- Limited scalability
+- Insufficient enterprise capabilities
+- Unsuitable for analytical workloads
+
+**Reason Rejected**
+
+Appropriate for prototypes but not for the intended long-term architecture.
+
+---
+
+### 4.6 SQL Server Express
+
+**Pros**
+
+- No licensing cost
+- Familiar tooling
+
+**Cons**
+
+- Resource limitations
+- Capacity constraints
+- Reduced suitability for analytical growth
+
+**Reason Rejected**
+
+Potential future limitations outweigh short-term benefits.
+
+---
 
 ## 5. Consequences
-**Positive**
-- Seamless integration with Power BI Embedded
-- Strong alignment with Azure certifications
-- Reinforces cloud‑native architecture
-- Reduced operational overhead
-- Predictable scaling
-- Mature MySQL ecosystem
-- Clean integration with Python and C#
 
-**Negative**
-- Vendor lock‑in to Azure
-- Requires careful indexing for performance
-- Lacks some advanced PostgreSQL features
+### Positive
 
-## 6. Related Documents
+- Single enterprise-class data platform
+- Strong Power BI integration
+- Native support for dimensional modeling
+- Excellent T-SQL ecosystem
+- Supports SDLC portfolio development
+- Simplifies architecture governance
+- Enables future semantic models
+- Strong backup and recovery capabilities
+- Supports application, testing, audit, and reporting workloads
+- Reduces future migration risk
+
+### Negative
+
+- Requires database administration knowledge
+- Requires patching and maintenance
+- Hardware resources remain locally managed
+- Greater operational responsibility than managed cloud services
+- Future high-availability solutions must be self-designed and implemented
+
+---
+
+## 6. Architecture Principles Supported
+
+This decision supports the following architectural principles:
+
+- Single Source of Truth
+- Platform Standardization
+- Analytics by Design
+- Separation of Operational and Analytical Workloads
+- Progressive Enterprise Architecture
+- Minimize Technology Proliferation
+- Business Intelligence Enablement
+- Auditability and Observability
+
+---
+
+## 7. Related Documents
+
 - DataArchitecture.md
-- BackendArchitecture.md
+- DataWarehouseArchitecture.md
+- ReportingArchitecture.md
+- SystemArchitecture.md
+- InfrastructureArchitecture.md
+- TestHarnessArchitecture.md
 - ComponentRelationships.md
--  SystemArchitecture.md
-- Architecture‑Philosophy.md
 
-## 7. Version History
+---
+
+## 8. Version History
+
 | Version | Date | Author | Description |
-| --- | --- | --- | --- |
-| 1.0 | 2026‑05‑29 | Gordon | Updated ADR‑001 to reflect certification goals, Power BI integration, and professional alignment. |
+|---------|---------|---------|---------|
+| 1.0 | 2026-05-29 | Gordon | Initial database selection focused on Azure MySQL. |
+| 2.0 | 2026-12-01 | Gordon | Replaced Azure MySQL strategy with SQL Server 2025 self-hosted VM architecture. Expanded scope from database selection to enterprise data platform strategy, including OLTP, audit, testing, warehousing, semantic modeling, and Power BI reporting. |
 
+## Final Statement
+
+Microsoft SQL Server 2025 is adopted as the strategic data platform for NeuByte. The platform will support operational processing, testing, auditing, analytical modeling, semantic modeling, and reporting while providing a unified foundation for long-term architectural growth and professional development.
