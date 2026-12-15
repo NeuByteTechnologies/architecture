@@ -418,7 +418,9 @@ The purpose of these tests is to prevent drift between application code and gove
 
 ## 6. Governance Validation
 
-Governance standards shall be treated as executable architectural rules rather than passive documentation. Wherever practical, compliance with governance requirements shall be validated through automated testing, metadata analysis, schema inspection, configuration review, and deployment verification.
+Governance standards shall be treated as executable architectural rules rather than passive documentation.
+
+Where practical, compliance with governance requirements shall be validated through automated testing, metadata analysis, schema inspection, configuration review, deployment verification, and application-level governance checks.
 
 Validation activities may include, but are not limited to:
 
@@ -432,9 +434,92 @@ Validation activities may include, but are not limited to:
 - Naming convention enforcement
 - Documentation completeness verification
 
+### 6.1 Governance Rule Framework
+
+Governance validation shall be implemented through a metadata-driven rule framework.
+
+Governance rules shall be maintained within the audit schema and may be organized by rule category, object type, severity, and execution scope.
+
+Example governance categories include:
+
+- Schema Validation
+- Table Validation
+- Constraint Validation
+- Column Validation
+- Security Validation
+- Deployment Validation
+- Configuration Validation
+- Reference Data Validation
+- Application Validation
+
+Rules shall be executable individually or as part of a governance suite execution.
+
+### 6.2 Governance Execution Model
+
+Governance validation may be performed by multiple execution engines.
+
+Examples include:
+
+- SQL Server Metadata Rules
+- Entity Framework Validation Rules
+- Application Configuration Rules
+- TestHarness Governance Rules
+- Deployment Validation Rules
+
+Each execution engine shall produce findings using a common governance reporting model.
+
+Governance execution engines shall remain independent of business application logic.
+
+### 6.3 Governance Severity Classification
+
+Governance findings shall be classified according to severity.
+
+Supported severity levels include:
+
+| Severity | Description |
+|-----------|-------------|
+| Info | Informational finding with no immediate action required |
+| Low | Governance recommendation or minor standards violation |
+| Medium | Governance issue requiring planned remediation |
+| High | Significant governance issue that may impact reliability, quality, or maintainability |
+| Critical | Governance issue requiring immediate attention due to operational, security, deployment, or architectural risk |
+
+Severity classification shall support reporting, dashboarding, prioritization, and remediation planning.
+
+### 6.4 Governance Result Storage
+
+Governance results shall be persisted as structured records rather than transient pass/fail messages.
+
+Validation findings shall be stored in a governance execution result repository to support:
+
+- Historical analysis
+- Trend reporting
+- Dashboard reporting
+- Recommendation generation
+- Audit readiness
+- Root-cause analysis
+- Release readiness reviews
+
+A governance result may identify:
+
+- Schema
+- Object
+- Column
+- Constraint
+- Related Object
+- Rule Executed
+- Severity
+- Finding Message
+
+The objective of governance validation is to identify actionable findings rather than merely report pass/fail status.
+
+Rules that produce no findings shall be considered compliant for the evaluated scope.
+
+### 6.5 Governance Delta Detection
+
 Governance validation shall compare expected architectural state against actual deployed state and identify deviations, inconsistencies, and configuration drift.
 
-Detected deviations shall be classified into governance categories, including:
+Detected deviations may include:
 
 - Schema Drift
 - Security Drift
@@ -442,19 +527,35 @@ Detected deviations shall be classified into governance categories, including:
 - Reference Data Drift
 - Configuration Drift
 - Deployment Drift
+- Application Drift
 
-Governance validation results should be retained historically to support:
+Validation results should support both current-state analysis and historical trend tracking.
 
-- Trend analysis
-- Audit readiness
-- Deployment verification
-- Release planning
-- Root-cause analysis
-- Continuous improvement initiatives
+### 6.6 Governance Reporting
 
-Validation outcomes shall be recorded in a manner that supports reporting, dashboarding, and executive visibility. Governance metrics may be surfaced through operational reports, Power BI dashboards, automated notifications, or scheduled summaries distributed to Development, Quality Assurance, Business Analysis, Project Management, and Operations stakeholders.
+Governance findings shall be reportable through dashboards, reports, scheduled summaries, and management scorecards.
 
-The objective of governance validation is not solely to determine pass or fail status. The primary objective is to detect, classify, track, and communicate governance deltas that may impact system quality, security, compliance, deployment readiness, or operational stability.
+Reporting consumers may include:
+
+- Development
+- Quality Assurance
+- Business Analysis
+- Project Management
+- Operations
+- Security
+- Architecture
+
+Governance reports should emphasize:
+
+- Findings
+- Severity
+- Trends
+- Recommendations
+- Remediation Progress
+
+The primary objective of governance validation is not solely to determine pass or fail status.
+
+The primary objective is to detect, classify, prioritize, track, and communicate governance deltas that may impact system quality, security, compliance, deployment readiness, or operational stability.
 ---
 
 # 7. Data Warehouse and ETL Considerations
