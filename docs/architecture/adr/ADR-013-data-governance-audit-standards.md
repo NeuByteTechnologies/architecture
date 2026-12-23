@@ -230,8 +230,7 @@ Typical governance attributes:
 
 ```sql
 load_date
-etl_batch_id
-source_system
+last_updated_date
 ```
 
 Additional lineage columns may be added as warehouse requirements evolve.
